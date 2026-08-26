@@ -1,0 +1,591 @@
+Data:
+	Collection of raw facts, figures, symbol
+	it is meaningless and unprocessed
+
+Information:
+	the data is processed or meaning full data
+	ex : student_id = 101;
+
+File Management System:(FMS)
+  key functions of FMS:
+	1. file create
+	2. file open
+	3. file delete
+	4. file read
+	5. share data
+	6. it provide access
+  Drawbacks of FMS:
+	1. data inconsistency
+	2. less security
+	3. data redundancy
+	4. backup / recovery
+	5. data manipulation
+
+Database:
+	Database is a tool it is used to store data
+
+Management System:
+	to manage data, means to retrieve, update, delete data
+
+DBMS:
+	1. DBMS stands for Database Management System
+	2. it is a Software
+	3. the main purpose of DBMS is used to store data in permanently, and manage data
+
+Adv:
+	1. reduce data redundancy
+	2. to provide more security
+	3. to improve data inconsistency
+	4. possible to backup / recovery the data
+	5. to maintain readability
+
+Types of DBMS:
+	1. NoSQL DBMS:
+		the data is stored into the unstructured format
+		Ex : mongodb, PostgreSQL
+	
+	2. RDBMS:
+		It stands for Relational Database Management System
+		in RDBMS the data stored into the rows and columns (table format)
+		the data is stored into the structure format
+		Ex : MySQL, Oracle
+
+MySQL:
+	it is Database
+	in MySQL data is stored into the table format
+	in MySQL provide relationships
+	it is easy to maintain data
+	it is open source database
+	it is free of cost
+
+Field :
+	student_id -> (field) = 101
+
+record:
+	student_id = 101, sname = 'Raju', course = 'DA'
+	collection of fields
+
+table:
+	collection of records and fields
+
+Constraints:
+	used to rules applied in table coulumns. Main purpose is ensure data consistency,data integrity,data accuracy
+	1. unique
+	2. not null
+	3. primary key
+	4. foreign key
+	5. check
+	6. default
+
+Unique:
+	ensure all the values are unique in a column
+
+2. not null:
+	every column contains must be contain a value
+
+3. primary key:
+	combination of not null and unique
+
+4. foreign key:
+	it is used to maintain the relationship between tables
+
+5. check:
+	the column values must be contains to above range of values
+
+6. default:
+	if in case no insert any data in that column that time automatically to insert default values
+
+DDL Commands:
+
+Create:
+create table table_name(c1 datatype constraint_name(opt),c2 datatype);
+id
+name
+address
+age
+phonenum
+create table empl1(id int primary key, name varchar(20) not null,
+			address varchar(50) default 'hyd',
+			age int check (age>0 and age<120),phonenum bigint unique);
+
+
+Add constraints with existing table:
+create table emp(id int, age int, name varchar(20),address varchar(20),dept int,phnnum bigint);
+
+primary key;
+alter table emp add constraint pk_id primary key(id);
+
+alter table emp drop primary key;
+
+unique:
+alter table emp add constraint uk_ph unique(phnnum);
+
+alter table emp drop constraint uk_ph;
+
+check:
+alter table emp add constraint chk_age check(age>18);
+alter table emp drop constraint chk_age;
+
+not null:
+alter table emp modify name varchar(20) not null;
+alter table emp modify name varchar(20) null;
+
+Default:
+alter table emp modify address varchar(20) default "hyd";
+alter table dept1 add constraint fk_did foreign key(did) references emp(id);
+
+procedure intigrity constraints:
+
+referential intigrity constraints:
+	To ensure the foreign key constraint
+
+Entity integrity constraint:
+	To ensure using primary key
+
+Domain integrity constraints:
+	using unique
+
+DML (data manipulation language) commands:
+main pupose is to insert or manipulate data into a tables,views..etc.
+insert
+update
+delete
+
+Insert:
+1.insert into employee values(101,'Raju','sklm',22);
+
+2.insert into employee(id,name,address,age)values(102,'Govind','Hyd',23);
+
+3.insert into employee(id,name)values(103,'shiva');
+
+4.insert into employee(id,name,address,age)values(104,'ram','krnl',24),
+					       (105,'krishna','jntu',25);
+
+DQL (data query language):
+used to retrieve data into tables,views...etc
+
+select*from table_name;
+
+create table new_table like old_table;
+create table employeee like emp;
+
+c
+
+Auto_increment:
+	is the feature of MySQL. it is automatically generate the number when we are insert the new row/record
+
+create table student(id int primary key auto_increment, name varchar(20), age int);
+
+insert into student(name,age)values('raju',22),
+			     	   ('govind',23),
+				    ('shiva',24);
+
+To retrieve few columns:
+
+select name,age from student;
+
+where clause:
+is use full to filter the rows/records in a table based on condition
+
+Operators:
+Arthematic (+,-,*,/,%)
+relational & comparision (=,>,<,>=,<=,!= or <>)
+logical (and,or,nit)
+bitwise (&,|,^,<<,>>)
+alias name (customize the name for a column)- as
+
+
+
+
+
+
+ create table employees(emp_id int primary key auto_increment,emp_name varchar(50),department varchar(50),
+     salary decimal(10,2),experience int, status int);
+
+
+create table products(product_id int primary key auto_increment,product_name varchar(50),price Decimal(10,2),quantity int);
+
+
+
+Predicates/special operators:
+	it is a condition this operators mainly used to range of comparision.
+Between
+in
+is null
+like
+
+between:
+	to retieve the values between the range of 10 to 20
+value>=10 and value<=20;
+value between 10 and 20;
+value not between 10 and 20;
+
+In:
+val = 10 or val = 20;
+val in (10,20);
+val not in (10,20);
+
+
+is null:
+it returns the null value rows
+name is null;
+name not is null;
+
+like:
+is used to pattern matching
+it contains 2 wildcards
+
+_(underscore):
+	it is represent the single character
+	name like '----';
+2. %:
+it is indicate zero or more characters
+name like 'a%';
+name like '%a%';
+name like '%a_';
+name like '%h';
+name not like '%h%';
+name not like 'a%';
+
+isNull():
+
+salary:
+20000
+null
+40000
+null
+3000
+
+select salary isNull(salary) from emp;
+salalry :
+0
+1
+0
+1
+0
+
+ifNull():
+selelct salalry from ifNull(salary,1000) from emp;
+
+salary:
+20000
+1000
+40000
+1000
+3000
+
+
+update:
+used to manipulate data
+
+update table_name set update_condition;
+update table_name set update_condition where condition;
+
+
+delete:
+used to remove all / particular data
+
+delete from table_name; ->> total data
+delete from table_name where condition;
+
+
+drop:
+drop total data+ structure;
+
+delete:
+totaldata + particular data, not structure
+
+truncate:
+truncate table table_name;
+remove total data immediately but not structure
+
+
+limit :
+
+	is used to restrict the retrieve rows
+
+
+select * from table_name limit no.of rows;
+select * from product limit 5;
+
+Aggregate function:
+	main purpose is use to perform mathematical cals i multiple rows and return single value.
+
+count(*);
+	it returns no. of rows count value
+
+sum(column name);
+	it return sum of all values
+avg(columnname);
+	it return avg of all values
+max(column name);
+	it return max value in a column
+min(colname);
+	it returns min value in a column
+
+Group by:
+---------
+same data divide into group
+
+syntax:
+select category from tablename group by category;
+
+syntax:
+select category,count(*) from tablename
+group by category;
+
+select category, sum(quantity) from tablename
+group by category;
+
+select category,avg(quantity)from product
+group by category;
+
+select product_name, max(price) from product
+group by category;
+
+How to add new column in an in existing table a particular position ?
+
+create table student2(id int, name varchar(20),age int);
+
+alter table student2 add column email varchar(20) first;
+alter table student2 add column dob date after name;
+
+
+ex:
+cse 10
+ece 12
+mech 5
+civil 8
+
+greater than 10 students i want those department
+
+select dept,count(*) from student group by dept;
+
+Having clause:
+--------------
+	is used to filter the groups
+	is used to condition for aggregate function
+	is always written after group by
+
+find the department whose dept is greater than 10 ?
+
+select dept,count(*)as tcount from student group by dept having tcount > 10;
+
+to find the max price of each product name and to retrieve only which  product name price is > 1500?
+
+
+select product_name,max(price) from products group by product_name having max(price)>1500;
+
+order by:
+---------
+	is used to sort the value based on a column
+
+SYntax:
+-------
+Asc : it represent ascending order
+desc : it represents descending order
+
+the default nature of order by is ascending order
+
+select * from products order by price;
+
+select * from products order by price desc;
+
+Find the each category count and to retrieve category is ascending order ?
+
+select category , count(*)as tcount from products group by category order by tcount;
+
+Writing order:
+---------------
+where
+group by
+having
+order by
+limit
+
+
+Distinct:
+-----------
+	is used to remove the duplicates or find the unique data
+	select distinct supplier_city from products;
+
+
+Numeric Functions in SQL:-
+------------------------
+round();
+--------
+	it return a round of value at specified no.of decimal places
+	round(123.456,2);
+	123.46  why i get 6 means 2nd number is smaller than 3rd number
+
+sqrt();
+--------
+	return sqrt val
+	select sqrt(2);
+power();
+---------
+	return power of the number
+	select power(4);
+mod();
+--------
+	returns remainder
+	select mod(10,3);
+abs();
+------
+	return absolute val (positive val)
+	select abs(-199);
+sign();
+--------
+	return 0(0) or 1(+ve) or -1(-ve)
+	select sign(-1);
+ceil();
+---------
+	return nearest higher value
+	select ceil(20.8);
+floor();
+---------
+	return nearest lower value
+	select floor(20.8);
+rand();
+------
+	generate random decimal values between 0 and 1
+	select rand();
+	select ceil(rand()*100);
+greatest();
+-----------
+	returns a max value in a given values
+least();
+---------
+	returns a min value in a given values
+
+
+String functions in sql:
+------------------------
+upper();
+--------
+	converts all characters into uppercase
+lower();
+--------
+	converts all characters into lowercase
+length();
+---------
+	return length of the given string (it counts in bytes)
+	select length('raju');
+char_length();
+--------------
+	Return a total count of characters of given string (it counts in each character)
+	select char_length('raju');
+substring();
+------------
+	to extract the particular range of a string (starts from 1)
+	MySQL
+	select substring('mysql',1,3);
+left();
+--------
+	to return the particular range of characters into left side
+	select left('raju',2);
+right();
+--------
+	to return the particular range of characters into right side
+	select right('raju',2);
+concat();
+--------
+	combine the 2 or more strings
+	 select concat('raju','bodda');
+concat_ws();
+------------
+	combine 2 or more strings with separator with seperator
+	select concat_ws('-','raju','bodda');
+replace();
+----------
+	used to replace the old to new string
+	select replace('java','a','@');
+trim();
+-------
+	used to remove first and last spaces
+	select trim('   mysql  ');
+lpad();
+--------
+	used to add character at left side to reach length of string
+	select lpad('mysql',10,'*');
+rpad();
+-------
+	used to add character at right side to reach length of string
+	select rpad('mysql',10,'*');
+locate();
+---------
+	used to locate the postion in a string
+	select locate('developer','mysql developer');
+
+Date and Time:
+--------------
+Now():
+-------
+	it returns currect time and date
+	select now();
+curdate():
+---------
+	it returns current date only
+	select curdate();
+curtime():
+	it return current time only
+	select curtime();
+year():
+-------
+	used to extract the year in a date
+	select year(curdate());
+month():
+---------
+	used to extract month in a date
+	select month(curdate());
+day():
+------
+	used to extract day in a date
+	select day(curdate());
+dayname():
+----------
+	used to extract day in a date and return dayname
+	select dayname(curdate());
+datediff():
+-----------
+	returns different berween two dates
+	select
+date_add():
+----------
+	add days,months,year in a date
+	select date_add(curdate(), interval value );
+	select date_add(curdate(), interval 10 days);
+date_sub():
+-----------
+	sub days,months,year in a date
+	select date_sub(curdate(), interval 10 days);
+date_format():
+--------------
+	select curdate(); // 2026-08-21
+	select date_format(curdate(),'%d%m%y');
+str_to_date():
+--------------
+	convert string into a date
+	select('19-08-2026','%y%m%d');
+System functions:
+-----------------
+version():
+---------
+	select version();
+database():
+-----------
+	select database();
+user():
+-------
+	return the current user name and host
+	select user();
+current_user():
+--------------
+	return current user name
+connection_id():
+---------------
+	select connection_id();
+last_insert_id():
+-----------------
+	1,2,3,4,5,6
+	select last_insert_id();

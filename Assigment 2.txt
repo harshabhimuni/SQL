@@ -1,0 +1,419 @@
+C:\Users\harsh>mysql -u root -p
+Enter password: ***********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| codegnan           |
+| college            |
+| da22               |
+| emp                |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+8 rows in set (0.04 sec)
+
+mysql> use emp;
+Database changed
+mysql> CREATE TABLE employees (
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     department VARCHAR(30),
+    ->     job_role VARCHAR(30),
+    ->     salary DECIMAL(10,2),
+    ->     city VARCHAR(30),
+    ->     manager_id INT,
+    ->     email VARCHAR(100),
+    ->     bonus DECIMAL(10,2);
+ERROR 1050 (42S01): Table 'employees' already exists
+mysql> show tables;
++---------------+
+| Tables_in_emp |
++---------------+
+| dept          |
+| emp           |
+| employees     |
++---------------+
+3 rows in set (0.06 sec)
+
+mysql> select*from employee;
+ERROR 1146 (42S02): Table 'emp.employee' doesn't exist
+mysql> select*from employees;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select*from employees where salary between 40000 and 60000;
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus   |
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |    NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  | 4000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             | 3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |    NULL |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             | 5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |    NULL |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |    NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             | 2500.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+8 rows in set (0.00 sec)
+
+mysql> select*from employees where salary not between 50000 and 80000;
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com  |     NULL |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL            |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com |  2000.00 |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com  |     NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL            |  2500.00 |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com   | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+9 rows in set (0.00 sec)
+
+mysql> select*from employees where  department = 'IT' or department ='HR' or  department ='Finance';
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+12 rows in set (0.00 sec)
+
+mysql> select*from employees where  department NOT IN  ('IT' , 'HR' , 'sales');
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus   |
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  | 4000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |    NULL |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |    NULL |
++--------+----------+------------+------------+----------+-----------+------------+------------------+---------+
+3 rows in set (0.04 sec)
+
+mysql> select*from employees where emp_name like 'R%';
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+|    101 | Ravi     | IT         | Developer | 65000.00 | Hyderabad |        201 | ravi@gmail.com  |  5000.00 |
+|    109 | Rahul    | Sales      | Manager   | 72000.00 | Pune      |       NULL | rahul@gmail.com |  7000.00 |
+|    115 | Raj      | IT         | Architect | 95000.00 | Hyderabad |       NULL | raj@gmail.com   | 15000.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+3 rows in set (0.04 sec)
+
+mysql> select*from employees where emp_name like '%a';
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+---------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email           | bonus   |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+---------+
+|    102 | Priya    | HR         | Manager   | 75000.00 | Bangalore |       NULL | priya@gmail.com | 8000.00 |
+|    104 | Sneha    | Finance    | Analyst   | 55000.00 | Hyderabad |        202 | sneha@gmail.com | 4000.00 |
+|    108 | Meena    | Sales      | Executive | 38000.00 | Hyderabad |        203 | meena@gmail.com | 2000.00 |
+|    110 | Divya    | IT         | Developer | 60000.00 | Bangalore |        201 | NULL            | 5000.00 |
+|    112 | Pooja    | HR         | Executive | 35000.00 | Hyderabad |        102 | pooja@gmail.com | 1500.00 |
+|    114 | Neha     | Sales      | Executive | 46000.00 | Bangalore |        203 | NULL            | 2500.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select*from employees where emp_name like '%i%';
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com  |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com |  8000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL            |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com |     NULL |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL            |  5000.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com  |     NULL |
++--------+----------+------------+------------+----------+-----------+------------+-----------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> select*from employees where emp_name not like '%a';
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+9 rows in set (0.00 sec)
+mysql> select*from employees where email is NULL;
++--------+----------+------------+-----------+----------+-----------+------------+-------+---------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email | bonus   |
++--------+----------+------------+-----------+----------+-----------+------------+-------+---------+
+|    106 | Anjali   | HR         | Recruiter | 42000.00 | Chennai   |        202 | NULL  | 3000.00 |
+|    110 | Divya    | IT         | Developer | 60000.00 | Bangalore |        201 | NULL  | 5000.00 |
+|    114 | Neha     | Sales      | Executive | 46000.00 | Bangalore |        203 | NULL  | 2500.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select*from employees where email is NOT NULL;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+12 rows in set (0.00 sec)
+
+mysql> select*from employees where manager_id is NOT NULL;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+12 rows in set (0.00 sec)
+
+mysql> select*from employees where manager_id is NULL;
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+|    102 | Priya    | HR         | Manager   | 75000.00 | Bangalore |       NULL | priya@gmail.com |  8000.00 |
+|    109 | Rahul    | Sales      | Manager   | 72000.00 | Pune      |       NULL | rahul@gmail.com |  7000.00 |
+|    115 | Raj      | IT         | Architect | 95000.00 | Hyderabad |       NULL | raj@gmail.com   | 15000.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select*from employees where  department = 'IT' or department ='HR' or  department ='Finance' AND  salary >40000 and salary <70000;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+12 rows in set (0.04 sec)
+
+mysql> select*from employees where  department NOT IN ('IT' , 'HR' ) AND  salary <40000 and salary >70000;
+Empty set (0.00 sec)
+
+mysql> select*from employees where emp_name not like 'R%' or 'S%' and salary > 40000 ;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 45000.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 40000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+12 rows in set, 1 warning (0.00 sec)
+
+mysql> select*from employees where  department = 'IT' or department ='sales' or  department ='Finance'  AND bonus IS NOT NULL;
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+|    101 | Ravi     | IT         | Developer | 65000.00 | Hyderabad |        201 | ravi@gmail.com  |  5000.00 |
+|    103 | Arun     | IT         | Tester    | 45000.00 | Chennai   |        201 | arun@gmail.com  |     NULL |
+|    104 | Sneha    | Finance    | Analyst   | 55000.00 | Hyderabad |        202 | sneha@gmail.com |  4000.00 |
+|    105 | Kiran    | IT         | Developer | 85000.00 | Pune      |        201 | kiran@gmail.com | 10000.00 |
+|    108 | Meena    | Sales      | Executive | 38000.00 | Hyderabad |        203 | meena@gmail.com |  2000.00 |
+|    109 | Rahul    | Sales      | Manager   | 72000.00 | Pune      |       NULL | rahul@gmail.com |  7000.00 |
+|    110 | Divya    | IT         | Developer | 60000.00 | Bangalore |        201 | NULL            |  5000.00 |
+|    113 | Amit     | IT         | Support   | 40000.00 | Pune      |        201 | amit@gmail.com  |     NULL |
+|    114 | Neha     | Sales      | Executive | 46000.00 | Bangalore |        203 | NULL            |  2500.00 |
+|    115 | Raj      | IT         | Architect | 95000.00 | Hyderabad |       NULL | raj@gmail.com   | 15000.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET salary = salary+(salary * 0.10) WHERE department ='IT' AND salary <60000;
+Query OK, 2 rows affected (0.05 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql>
+mysql> select*from employees ;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 49500.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 44000.00 | Pune      |        201 | amit@gmail.com   |     NULL |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select salary from employees ;
++----------+
+| salary   |
++----------+
+| 65000.00 |
+| 75000.00 |
+| 49500.00 |
+| 55000.00 |
+| 85000.00 |
+| 42000.00 |
+| 48000.00 |
+| 38000.00 |
+| 72000.00 |
+| 60000.00 |
+| 52000.00 |
+| 35000.00 |
+| 44000.00 |
+| 46000.00 |
+| 95000.00 |
++----------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET bonus = 5000 where bonus is null AND salary <45000;
+Query OK, 1 row affected (0.04 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select*from employees ;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 49500.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    108 | Meena    | Sales      | Executive  | 38000.00 | Hyderabad |        203 | meena@gmail.com  |  2000.00 |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 44000.00 | Pune      |        201 | amit@gmail.com   |  5000.00 |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> delete employees where department ='sales' and salary<45000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where department ='sales' and salary<45000' at line 1
+mysql> delete from employees where department ='sales' and salary<45000;
+Query OK, 1 row affected (0.40 sec)
+
+mysql> select*from employees ;
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+| emp_id | emp_name | department | job_role   | salary   | city      | manager_id | email            | bonus    |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+|    101 | Ravi     | IT         | Developer  | 65000.00 | Hyderabad |        201 | ravi@gmail.com   |  5000.00 |
+|    102 | Priya    | HR         | Manager    | 75000.00 | Bangalore |       NULL | priya@gmail.com  |  8000.00 |
+|    103 | Arun     | IT         | Tester     | 49500.00 | Chennai   |        201 | arun@gmail.com   |     NULL |
+|    104 | Sneha    | Finance    | Analyst    | 55000.00 | Hyderabad |        202 | sneha@gmail.com  |  4000.00 |
+|    105 | Kiran    | IT         | Developer  | 85000.00 | Pune      |        201 | kiran@gmail.com  | 10000.00 |
+|    106 | Anjali   | HR         | Recruiter  | 42000.00 | Chennai   |        202 | NULL             |  3000.00 |
+|    107 | Vijay    | Finance    | Accountant | 48000.00 | Bangalore |        202 | vijay@gmail.com  |     NULL |
+|    109 | Rahul    | Sales      | Manager    | 72000.00 | Pune      |       NULL | rahul@gmail.com  |  7000.00 |
+|    110 | Divya    | IT         | Developer  | 60000.00 | Bangalore |        201 | NULL             |  5000.00 |
+|    111 | Suresh   | Finance    | Analyst    | 52000.00 | Chennai   |        202 | suresh@gmail.com |     NULL |
+|    112 | Pooja    | HR         | Executive  | 35000.00 | Hyderabad |        102 | pooja@gmail.com  |  1500.00 |
+|    113 | Amit     | IT         | Support    | 44000.00 | Pune      |        201 | amit@gmail.com   |  5000.00 |
+|    114 | Neha     | Sales      | Executive  | 46000.00 | Bangalore |        203 | NULL             |  2500.00 |
+|    115 | Raj      | IT         | Architect  | 95000.00 | Hyderabad |       NULL | raj@gmail.com    | 15000.00 |
++--------+----------+------------+------------+----------+-----------+------------+------------------+----------+
+14 rows in set (0.00 sec)
+
+mysql> select * from employees where salary between 45000 and 90000
+    -> and depertment in('it', 'Finance' , 'sales')
+    -> and emp_name like'%a%'
+    -> and email is not null
+    -> and bonus is not null;
+mysql> select * from employees where salary between 45000 and 90000 and  department in('it', 'Finance' , 'sales') and emp_name like'%a%'and email is not null and bonus is not null;
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+| emp_id | emp_name | department | job_role  | salary   | city      | manager_id | email           | bonus    |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
+|    101 | Ravi     | IT         | Developer | 65000.00 | Hyderabad |        201 | ravi@gmail.com  |  5000.00 |
+|    104 | Sneha    | Finance    | Analyst   | 55000.00 | Hyderabad |        202 | sneha@gmail.com |  4000.00 |
+|    105 | Kiran    | IT         | Developer | 85000.00 | Pune      |        201 | kiran@gmail.com | 10000.00 |
+|    109 | Rahul    | Sales      | Manager   | 72000.00 | Pune      |       NULL | rahul@gmail.com |  7000.00 |
++--------+----------+------------+-----------+----------+-----------+------------+-----------------+----------+
