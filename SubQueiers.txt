@@ -1,0 +1,120 @@
+Cross join:
+-----------
+	ALL POSSIBLE COMBINATIONS
+
+Subquery:
+---------
+	to write a query inside another query
+	the subquery enclosed with in paranthesis
+
+	select query condition (subquery);
+
+ Singlerow Subquery:
+ -------------------
+	the subquery returns only one row that is called Singlerow Subquery
+	using >,<,=,>=,<= etc.........
+
+	select *from product where price=
+	(select max(price) from product);
+
+	select max(price) from product where price<
+	(select max(price) from product);
+
+	select *from product where price =
+	(select max(price) from product where price<)
+	(select max(price) from product);
+
+ multirow Subquery:
+ -------------------
+	it returns more than one row 
+	using Any,All,IN,Some
+
+	select * from employee where salary < any
+	(select salary from employee where gender = 'male');
+
+ nested Subquery:
+ ----------------
+	there are multiple levels of queries
+		Main Query
+		    ⬇️
+                 Subquery
+		    ⬇️
+              Another Subquery
+
+ corelated Subquery:
+ -------------------
+	the subquery is depends on current row of outer query
+
+	 select e.emp_name,e.salary,e.dept_id from employee e
+    	 where salary > (select avg(salary) from employee e1
+    	 where e1.dept_id = e.dept_id);
+
+
+	Find the employee whose is salary greater than of minimum salary in same department
+
+	select e.emp_name,e.salary,e.dept_id from employee e
+	where salary > (select min(salary) from employee e1
+	where e1.dept_id = e.dept_id);
+
+	Find the employee details of each dept min salary
+
+	select e.* from employee e
+	where salary = (select min(salary) from employee e1
+	where e1.dept_id = e.dept_id);
+
+	
+	Exists:
+	-------
+	not exists:
+	------------
+
+Views :
+-----------
+	it is virtual table or logical table
+	view not store the data it stores SQL queries
+	these are created using 'select' query	
+
+show full tables where table_type = 'VIEW';
+
+Advantages:
+-----------
+security
+to avoid unnecessary columns in table
+simplify complex queries
+to maintain readability
+		
+Types of Views:
+simple view:
+------------
+SV is created from one table, does contain any complex operations like joins, aggregate functions, clauses (groupby, having) 
+
+	create view view_name select query;	
+
+complex view:
+   ------------- 	
+   CV is created from one or more tbale, does contain joins , aggregate functions , clauses 
+
+	create view view_name select query;(using joins,aggregate functions , clauses)   	
+
+Syntax:
+-------
+create view view_name select query
+
+<<<<<<< HEAD
+=======
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> 5423284 (about Transactions and logs)

@@ -1,0 +1,39 @@
+TCL commands:
+-------------
+	stands for Transaction Control Language
+	commit, rollback, savepoint
+
+Transaction:
+------------
+	means it is a group of sql operations 
+	the group of operations represent a single unit
+
+Transaction states:
+-------------------
+
+ACID Properties:
+----------------
+
+Every Transaction to the follow the acid properties
+A - Atomicity
+C - Consistency
+I - Isolation
+D - Durability
+
+Log:
+----
+	log is nothing but a record
+	the transactions should follow the different logs
+
+undo log:(Backup)
+---------
+	it stores the old value
+	purpose of rollback to change
+
+redo log:(Do it Again)
+---------
+	it is used redo operations
+	
+binary log:
+-----------
+	Stores the History of transactions

@@ -1,0 +1,99 @@
+aggregate function:
+	main purpose is use to perform mathematical cals i multiple rows and return single value.
+
+count(*);
+	it returns no. of rows count value
+
+sum(column name);
+	it return sum of all values
+avg(columnname);
+	it return avg of all values
+max(column name);
+	it return max value in a column
+min(colname);
+	it returns min value in a column
+
+group by:
+---------
+same data divide into group
+
+syntax:
+select category from tablename group by category;
+
+syntax:
+select category,count(*) from tablename
+group by category;
+
+select category, sum(quantity) from tablename
+group by category;
+
+select category,avg(quantity)from product
+group by category;
+
+select product_name, max(price) from product
+group by category;
+
+How to add new column in an in existing table a particular position ?
+
+create table student2(id int, name varchar(20),age int);
+
+alter table student2 add column email varchar(20) first;
+alter table student2 add column dob date after name;
+
+
+ex:
+cse 10
+ece 12
+mech 5
+civil 8
+
+greater than 10 students i want those department
+
+select dept,count(*) from student group by dept;
+
+having clause:
+--------------
+	is used to filter the groups
+	is used to condition for aggregate function
+	is always written after group by
+
+find the department whose dept is greater than 10 ?
+
+select dept,count(*)as tcount from student group by dept having tcount > 10;
+
+to find the max price of each product name and to retrieve only which  product name price is > 1500?
+
+
+select product_name,max(price) from products group by product_name having max(price)>1500;
+
+order by:
+---------
+	is used to sort the value based on a column
+
+SYntax:
+-------
+Asc : it represent ascending order
+desc : it represents descending order
+
+the default nature of order by is ascending order
+
+select * from products order by price;
+
+select * from products order by price desc;
+
+Find the each category count and to retrieve category is ascending order ?
+
+select category , count(*)as tcount from products group by category order by tcount;
+
+Writing order:
+---------------
+where
+group by
+having
+order by
+limit
+Distinct:
+-----------
+	is used to remove the duplicates or find the unique data
+	select distinct supplier_city from products;
+

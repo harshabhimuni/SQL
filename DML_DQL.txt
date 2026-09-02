@@ -1,0 +1,54 @@
+DML (data manipulation language) commands:
+main pupose is to insert or manipulate data into a tables,views..etc.
+insert
+update
+delete
+
+Insert:
+1.insert into employee values(101,'Raju','sklm',22);
+2.insert into employee(id,name,address,age)values(102,'Govind','Hyd',23);
+3.insert into employee(id,name)values(103,'shiva');
+4.insert into employee(id,name,address,age)values(104,'ram','krnl',24),
+					       (105,'krishna','jntu',25);
+Update:
+
+update employee set name='Rajesh' where id=101;
+update employee set age=25 where id=102;
+update employee set address='Vizag',age=26 where id=103;
+update employee set salary=30000;
+
+Delete:
+
+delete from employee where id=101;
+delete from employee where name='Govind';
+delete from employee where age=25;
+delete from employee;
+
+
+DQL (data query language):
+used to retrieve data into tables,views...etc
+
+select*from table_name;
+
+create table new_table like old_table;
+create table employeee like emp;
+
+
+Auto_increment:
+	is the feature of MySQL. it is automatically generate the number when we are insert the new row/record
+
+create table student(id int primary key auto_increment, name varchar(20), age int);
+
+insert into student(name,age)values('raju',22),
+			     	   ('govind',23),
+				    ('shiva',24);
+
+To retrieve few columns:
+
+select name,age from student;
+
+where clause:
+is use full to filter the rows/records in a table based on condition
+
+
+

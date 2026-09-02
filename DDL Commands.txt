@@ -1,0 +1,49 @@
+DDL Commands:
+
+Create:
+create table table_name(c1 datatype constraint_name(opt),c2 datatype);
+id
+name
+address
+age
+phonenum
+create table empl1(id int primary key, name varchar(20) not null,
+			address varchar(50) default 'hyd',
+			age int check (age>0 and age<120),phonenum bigint unique);
+
+
+Add constraints with existing table:
+create table emp(id int, age int, name varchar(20),address varchar(20),dept int,phnnum bigint);
+
+primary key;
+alter table emp add constraint pk_id primary key(id);
+
+alter table emp drop primary key;
+
+unique:
+alter table emp add constraint uk_ph unique(phnnum);
+
+alter table emp drop constraint uk_ph;
+
+check:
+alter table emp add constraint chk_age check(age>18);
+alter table emp drop constraint chk_age;
+
+not null:
+alter table emp modify name varchar(20) not null;
+alter table emp modify name varchar(20) null;
+
+Default:
+alter table emp modify address varchar(20) default "hyd";
+alter table dept1 add constraint fk_did foreign key(did) references emp(id);
+
+procedure intigrity constraints:
+
+referential intigrity constraints:
+	To ensure the foreign key constraint
+
+Entity integrity constraint:
+	To ensure using primary key
+
+Domain integrity constraints:
+	using unique

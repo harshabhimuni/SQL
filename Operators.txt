@@ -1,0 +1,116 @@
+Operators:
+Arthematic (+,-,*,/,%)
+relational & comparision (=,>,<,>=,<=,!= or <>)
+logical (and,or,nit)
+bitwise (&,|,^,<<,>>)
+alias name (customize the name for a column)- as
+
+ create table employees(emp_id int primary key auto_increment,emp_name varchar(50),department varchar(50),
+     salary decimal(10,2),experience int, status int);
+
+
+create table products(product_id int primary key auto_increment,product_name varchar(50),price Decimal(10,2),quantity int);
+
+
+
+Predicates/special operators:
+	it is a condition this operators mainly used to range of comparision.
+Between
+in
+is null
+like
+
+between:
+	to retieve the values between the range of 10 to 20
+value>=10 and value<=20;
+value between 10 and 20;
+value not between 10 and 20;
+
+In:
+val = 10 or val = 20;
+val in (10,20);
+val not in (10,20);
+
+
+is null:
+it returns the null value rows
+name is null;
+name not is null;
+
+like:
+is used to pattern matching
+it contains 2 wildcards
+
+_(underscore):
+	it is represent the single character
+	name like '----';
+2. %:
+it is indicate zero or more characters
+name like 'a%';
+name like '%a%';
+name like '%a_';
+name like '%h';
+name not like '%h%';
+name not like 'a%';
+
+isNull():
+
+salary:
+20000
+null
+40000
+null
+3000
+
+select salary isNull(salary) from emp;
+salalry :
+0
+1
+0
+1
+0
+
+ifNull():
+selelct salalry from ifNull(salary,1000) from emp;
+
+salary:
+20000
+1000
+40000
+1000
+3000
+
+
+update:
+used to manipulate data
+
+update table_name set update_condition;
+update table_name set update_condition where condition;
+
+
+delete:
+used to remove all / particular data
+
+delete from table_name; ->> total data
+delete from table_name where condition;
+
+
+drop:
+drop total data+ structure;
+
+delete:
+totaldata + particular data, not structure
+
+truncate:
+truncate table table_name;
+remove total data immediately but not structure
+
+
+limit :
+
+	is used to restrict the retrieve rows
+
+
+select * from table_name limit no.of rows;
+select * from product limit 5;
+

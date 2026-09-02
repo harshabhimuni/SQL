@@ -1,0 +1,53 @@
+JOINS:
+
+ To combine the rows from 2 or more tables.
+Syntaxx:
+select s.s.d,s.sname,c.cid,c.cname
+from student s join course c 
+on s.sid = c.cid
+
+
+->common column to perform join operations
+Types:
+I. core joins
+   1.inner join
+   2.Natural join
+   3.equi join
+   4.non equi join
+II.outer join
+   1.left join/left outer join : 
+   2.Right join
+   3.full join
+III.self join
+IV.cross join
+
+NON EQUI join:
+--------------
+To join  the one or more
+
+
+self join:
+----------
+	the table join with itself
+eid ename m_id
+101  A 	  102
+102  B	  Null
+103  C    102
+104  D    103
+
+Equi join:
+----------
+to join the 2 or more tables using = operator
+
+select col1,col2 from tablename join tablename on col1=col2;
+
+select e.*,d.* from employee e
+join department d
+on e.dept_id = d.dept_id;
+
+non equi join:
+--------------
+to join the one or more table using other than = operator,
+such as using >,< and between etc..
+
+
