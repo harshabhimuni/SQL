@@ -1,0 +1,96 @@
+Data:
+	Collection of raw facts, figures, symbol
+	it is meaningless and unprocessed
+
+Information:
+	the data is processed or meaning full data
+	ex : student_id = 101;
+
+File Management System:(FMS)
+  key functions of FMS:
+	1. file create
+	2. file open
+	3. file delete
+	4. file read
+	5. share data
+	6. it provide access
+  Drawbacks of FMS:
+	1. data inconsistency
+	2. less security
+	3. data redundancy
+	4. backup / recovery
+	5. data manipulation
+
+Database:
+	Database is a tool it is used to store data
+
+Management System:
+	to manage data, means to retrieve, update, delete data
+
+DBMS:
+	1. DBMS stands for Database Management System
+	2. it is a Software
+	3. the main purpose of DBMS is used to store data in permanently, and manage data
+
+Adv:
+	1. reduce data redundancy
+	2. to provide more security
+	3. to improve data inconsistency
+	4. possible to backup / recovery the data
+	5. to maintain readability
+
+Types of DBMS:
+	1. NoSQL DBMS:
+		the data is stored into the unstructured format
+		Ex : mongodb, PostgreSQL
+	
+	2. RDBMS:
+		It stands for Relational Database Management System
+		in RDBMS the data stored into the rows and columns (table format)
+		the data is stored into the structure format
+		Ex : MySQL, Oracle
+
+MySQL:
+	it is Database
+	in MySQL data is stored into the table format
+	in MySQL provide relationships
+	it is easy to maintain data
+	it is open source database
+	it is free of cost
+
+Field :
+	student_id -> (field) = 101
+
+record:
+	student_id = 101, sname = 'Raju', course = 'DA'
+	collection of fields
+
+table:
+	collection of records and fields
+
+Constraints:
+	used to rules applied in table coulumns. Main purpose is ensure data consistency,data integrity,data accuracy
+	1. unique
+	2. not null
+	3. primary key
+	4. foreign key
+	5. check
+	6. default
+
+Unique:
+	ensure all the values are unique in a column
+
+2. not null:
+	every column contains must be contain a value
+
+3. primary key:
+	combination of not null and unique
+
+4. foreign key:
+	it is used to maintain the relationship between tables
+
+5. check:
+	the column values must be contains to above range of values
+
+6. default:
+	if in case no insert any data in that column that time automatically to insert default values
