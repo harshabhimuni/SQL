@@ -24,6 +24,6 @@ My SQL (MySQL) learning notes and practice assignments.
 Run MySQL 8 locally (for example with Docker) and paste the queries into the client:
 
 ```bash
-docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 mysql:8.0
+docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=root -p 127.0.0.1:3306:3306 mysql:8.0
 docker exec -it mysql mysql -uroot -proot
 ```
